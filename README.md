@@ -21,6 +21,13 @@ To create the environment and install `patho_sam` into it follow these steps:
 3. Create the environment with the necessary requirements: `conda env create -f environment.yaml`
 4. Activate the environment: `conda activate patho-sam`
 5. Install `patho_sam`: `pip install -e .`
+6. Install `slideio` to read whole-slide images (e.g. `.svs` files): `pip install slideio`
+
+> NOTE: `patho_sam` requires `micro_sam` 1.x and does not support μSAM2. Use a separate environment for `patho_sam` if you also use μSAM2.
+
+## Models
+
+The `patho_sam` models are available on [Hugging Face](https://huggingface.co/computational-cell-analytics/patho-sam). The library downloads them automatically when you use them for the first time.
 
 ## Usage
 
@@ -33,7 +40,7 @@ See the [examples](./examples/) folder for more details.
 - Download the example whole-slide image by running the following via terminal: `patho_sam.example_data` (see `patho_sam.example_data -h` for more details about the CLI).
 - Run automatic segmentation on your own WSI or the example data by running the following via terminal:
     ```bash
-    patho_sam.automatic_segmentation -i /home/anwai/.cache/micro_sam/sample_data/whole-slide-histopathology-example-image.svs -o segmentation.tif
+    patho_sam.automatic_segmentation -i ~/.cache/micro_sam/sample_data/whole-slide-histopathology-example-image.svs -o segmentation.tif
     ```
 
     > NOTE 1: See `patho_sam.automatic_segmentation -h` for more details about the CLI.

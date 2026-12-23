@@ -166,14 +166,9 @@ def automatic_segmentation_wsi(
                     batch_size=batch_size,
                 )
 
-            segmenter.initialize(
-                image=image,
-                image_embeddings=image_embeddings,
-                tile_shape=tile_shape,
-                halo=halo,
-                verbose=verbose,
-                batch_size=batch_size,
-            )
+            # Only the tiled segmenter supports the tiling arguments.
+            tiling_kwargs = {"tile_shape": tile_shape, "halo": halo, "batch_size": batch_size} if tile_shape else {}
+            segmenter.initialize(image=image, image_embeddings=image_embeddings, verbose=verbose, **tiling_kwargs)
             semantic_masks = segmenter.generate()
 
             # Store the results.
@@ -195,12 +190,12 @@ def automatic_segmentation_wsi(
 
     if view:
         # Get multi-scales for the input image.
-        multiscale_images = [
-            image,
-            read_wsi(input_image, image_size=roi, scale=(int(image.shape[0] / 2), 0)),
-            read_wsi(input_image, image_size=roi, scale=(int(image.shape[0] / 4), 0)),
-            read_wsi(input_image, image_size=roi, scale=(int(image.shape[0] / 8), 0)),
-        ]
+        if isinstance(input_image, np.ndarray):
+            multiscale_images = [image[::factor, ::factor] for factor in (1, 2, 4, 8)]
+        else:
+            multiscale_images = [image] + [
+                read_wsi(input_image, image_size=roi, scale=(int(image.shape[0] / factor), 0)) for factor in (2, 4, 8)
+            ]
 
         # Enable multi-scale for labels for smoother transition.
         def _get_multiscale_labels(original_masks):

@@ -3,6 +3,7 @@ name: test
 on:
   push:
     branches:
+      - main
       - master
       - dev
     tags:

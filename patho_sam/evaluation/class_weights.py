@@ -82,9 +82,10 @@ def extract_class_weights(
     per_class_weights = [t / total_instance_counts for t in total_per_class_instance_counts]
 
     # Store the class weights locally.
-    os.makedirs(output_path, exist_ok=True)
-    result_dict = {nt: weight for nt, weight in zip(CLASS_DICT[dataset].keys(), per_class_weights)}
-    result_df = pd.DataFrame.from_dict(result_dict, orient='index', columns=["Class Weight"])
-    result_df.to_csv(os.path.join(output_path, f"{dataset}_class_weights.csv"), index=True)
+    if output_path is not None:
+        os.makedirs(output_path, exist_ok=True)
+        result_dict = {nt: weight for nt, weight in zip(CLASS_DICT[dataset].keys(), per_class_weights)}
+        result_df = pd.DataFrame.from_dict(result_dict, orient='index', columns=["Class Weight"])
+        result_df.to_csv(os.path.join(output_path, f"{dataset}_class_weights.csv"), index=True)
 
     return per_class_weights

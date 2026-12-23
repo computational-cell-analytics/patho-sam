@@ -87,7 +87,7 @@ def get_example_wsi_data():
     args = parser.parse_args()
 
     # Get the folder to store the WSI. By default, stores it at 'micro-sam' cache directory.
-    save_dir = os.path.join(get_cache_directory(), "sample_data") if args.save_path is None else args.save_dir
+    save_dir = os.path.join(get_cache_directory(), "sample_data") if args.save_path is None else args.save_path
 
     # Download the example WSI.
     example_data = fetch_wholeslide_histopathology_example_data(save_dir)

@@ -59,6 +59,8 @@ def get_semantic_predictor_and_segmenter(
         # Downloads the decoder state automatically and allows loading it.
         decoder_state = get_semantic_segmentation_decoder_weights()
     except Exception:  # If this fails, try to load the weights from a UNETR checkpoint.
+        if checkpoint is None:
+            raise
         assert os.path.exists(checkpoint)
         state = torch.load(checkpoint, map_location=device, weights_only=False)
         if "model_state" in state:
