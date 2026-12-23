@@ -12,7 +12,7 @@ from micro_sam.sample_data import fetch_wholeslide_histopathology_example_data
 from .io import read_wsi
 
 
-DECODER_URL = "https://owncloud.gwdg.de/index.php/s/TFbI25UZoixd1hi/download"
+DECODER_URL = "https://huggingface.co/computational-cell-analytics/patho-sam/resolve/2026.12/vit_b_histopathology_semantic_segmentation_decoder.pt"  # noqa
 
 
 def export_semantic_segmentation_decoder(
