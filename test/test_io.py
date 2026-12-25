@@ -1,5 +1,7 @@
 import unittest
 
+from .util import fetch_slide_crop
+
 
 class TestReadWSI(unittest.TestCase):
 
@@ -12,13 +14,9 @@ class TestReadWSI(unittest.TestCase):
         __import__("importlib").util.find_spec("slideio") is None, "slideio is not installed"
     )
     def test_read_wsi_example(self):
-        import os
-        from micro_sam.util import get_cache_directory
-        from micro_sam.sample_data import fetch_wholeslide_histopathology_example_data
         from patho_sam.io import read_wsi
 
-        cache_dir = os.path.join(get_cache_directory(), "sample_data")
-        wsi_path = fetch_wholeslide_histopathology_example_data(cache_dir)
+        wsi_path = fetch_slide_crop()
 
         # Read a small ROI crop.
         roi = (0, 0, 512, 512)
@@ -33,13 +31,9 @@ class TestReadWSI(unittest.TestCase):
         __import__("importlib").util.find_spec("slideio") is None, "slideio is not installed"
     )
     def test_read_wsi_with_scale(self):
-        import os
-        from micro_sam.util import get_cache_directory
-        from micro_sam.sample_data import fetch_wholeslide_histopathology_example_data
         from patho_sam.io import read_wsi
 
-        cache_dir = os.path.join(get_cache_directory(), "sample_data")
-        wsi_path = fetch_wholeslide_histopathology_example_data(cache_dir)
+        wsi_path = fetch_slide_crop()
 
         # Read with a target scale.
         image = read_wsi(wsi_path, scale=(256, 0))

@@ -4,11 +4,7 @@ import sys
 import unittest
 from shutil import rmtree
 
-from micro_sam.util import get_cache_directory
-from micro_sam.sample_data import fetch_wholeslide_histopathology_example_data
-
-
-DATA_CACHE = os.path.join(get_cache_directory(), "sample_data")
+from .util import fetch_slide_crop
 
 
 def _run(args):
@@ -23,7 +19,7 @@ class TestCLIRun(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         os.makedirs(cls.tmp_folder, exist_ok=True)
-        cls.wsi_path = fetch_wholeslide_histopathology_example_data(DATA_CACHE)
+        cls.wsi_path = fetch_slide_crop()
 
     @classmethod
     def tearDownClass(cls):
